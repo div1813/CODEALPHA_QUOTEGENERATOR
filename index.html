@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Random Quote Generator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      font-family: 'Georgia', serif;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 50px 40px;
+      max-width: 650px;
+      width: 90%;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .quote-icon {
+      font-size: 60px;
+      color: #e94560;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    #quote-text {
+      font-size: 1.4rem;
+      color: #ffffff;
+      line-height: 1.8;
+      margin-bottom: 25px;
+      min-height: 100px;
+      transition: opacity 0.4s ease;
+    }
+
+    #quote-author {
+      font-size: 1rem;
+      color: #e94560;
+      font-style: italic;
+      margin-bottom: 40px;
+      transition: opacity 0.4s ease;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #e94560, #c0392b);
+      color: white;
+      border: none;
+      padding: 14px 40px;
+      font-size: 1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 5px 20px rgba(233, 69, 96, 0.4);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(233, 69, 96, 0.6);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .title {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+
+    .fade {
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <p class="title">✨ Daily Inspiration</p>
+    <div class="quote-icon">"</div>
+    <p id="quote-text">Click the button below to get inspired!</p>
+    <p id="quote-author">— CodeAlpha</p>
+    <button class="btn" onclick="showQuote()">✨ New Quote</button>
+  </div>
+
+  <script>
+    const quotes = [
+      { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+      { text: "In the middle of every difficulty lies opportunity.", author: "Albert Einstein" },
+      { text: "It does not matter how slowly you go as long as you do not stop.", author: "Confucius" },
+      { text: "Life is what happens when you're busy making other plans.", author: "John Lennon" },
+      { text: "The future belongs to those who believe in the beauty of their dreams.", author: "Eleanor Roosevelt" },
+      { text: "Success is not final, failure is not fatal: it is the courage to continue that counts.", author: "Winston Churchill" },
+      { text: "You only live once, but if you do it right, once is enough.", author: "Mae West" },
+      { text: "In three words I can sum up everything I've learned about life: it goes on.", author: "Robert Frost" },
+      { text: "To be yourself in a world that is constantly trying to make you something else is the greatest accomplishment.", author: "Ralph Waldo Emerson" },
+      { text: "Spread love everywhere you go. Let no one ever come to you without leaving happier.", author: "Mother Teresa" },
+      { text: "When you reach the end of your rope, tie a knot in it and hang on.", author: "Franklin D. Roosevelt" },
+      { text: "Always remember that you are absolutely unique. Just like everyone else.", author: "Margaret Mead" },
+      { text: "Do not go where the path may lead, go instead where there is no path and leave a trail.", author: "Ralph Waldo Emerson" },
+      { text: "You will face many defeats in life, but never let yourself be defeated.", author: "Maya Angelou" },
+      { text: "The greatest glory in living lies not in never falling, but in rising every time we fall.", author: "Nelson Mandela" },
+      { text: "In the end, it's not the years in your life that count. It's the life in your years.", author: "Abraham Lincoln" },
+      { text: "Never let the fear of striking out keep you from playing the game.", author: "Babe Ruth" },
+      { text: "Life is either a daring adventure or nothing at all.", author: "Helen Keller" },
+      { text: "Many of life's failures are people who did not realize how close they were to success when they gave up.", author: "Thomas A. Edison" },
+      { text: "You have brains in your head. You have feet in your shoes. You can steer yourself any direction you choose.", author: "Dr. Seuss" },
+      { text: "Code is like humor. When you have to explain it, it's bad.", author: "Cory House" },
+      { text: "First, solve the problem. Then, write the code.", author: "John Johnson" },
+      { text: "The best error message is the one that never shows up.", author: "Thomas Fuchs" },
+      { text: "Programming isn't about what you know; it's about what you can figure out.", author: "Chris Pine" },
+      { text: "The only way to learn a new programming language is by writing programs in it.", author: "Dennis Ritchie" }
+    ];
+
+    let lastIndex = -1;
+
+    function showQuote() {
+      let randomIndex;
+      do {
+        randomIndex = Math.floor(Math.random() * quotes.length);
+      } while (randomIndex === lastIndex);
+      lastIndex = randomIndex;
+
+      const quoteText = document.getElementById('quote-text');
+      const quoteAuthor = document.getElementById('quote-author');
+
+      quoteText.classList.add('fade');
+      quoteAuthor.classList.add('fade');
+
+      setTimeout(() => {
+        quoteText.textContent = quotes[randomIndex].text;
+        quoteAuthor.textContent = '— ' + quotes[randomIndex].author;
+        quoteText.classList.remove('fade');
+        quoteAuthor.classList.remove('fade');
+      }, 400);
+    }
+
+    // Show a quote on page load
+    showQuote();
+  </script>
+
+</body>
+</html>
